@@ -1,0 +1,143 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(2px);
+}
+
+.modal {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.body {
+    padding: 1.5rem;
+    min-height: 200px;
+}
+
+.footer {
+    padding: 1rem;
+    background-color: var(--secondary);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--muted-foreground);
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+.summary {
+    margin-bottom: 1rem;
+}
+
+.previewGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.previewItem {
+    aspect-ratio: 1;
+    background: var(--muted);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    overflow: hidden;
+    padding: 2px;
+}
+
+.previewName {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+/* Added specific styles for debug section */
+.debugInfo {
+    font-size: 0.75rem;
+    /* text-xs */
+    color: var(--muted-foreground);
+    margin-top: 0.5rem;
+}
+
+.debugBox {
+    margin-top: 1rem;
+    /* mt-4 */
+    font-size: 0.75rem;
+    /* text-xs */
+    text-align: left;
+    padding: 0.5rem;
+    background-color: var(--muted);
+    border-radius: var(--radius);
+    width: 100%;
+    max-height: 8rem;
+    /* max-h-32 */
+    overflow-y: auto;
+}
+
+.debugTitle {
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.debugList {
+    list-style-type: disc;
+    padding-left: 1rem;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

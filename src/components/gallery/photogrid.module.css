@@ -1,0 +1,48 @@
+.gridItemContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.container {
+    height: calc(100vh - 100px);
+    width: 100%;
+    overflow-y: auto;
+    contain: strict;
+}
+
+.photoItem {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    cursor: pointer;
+}
+
+.photoImage {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.photoItem:hover .photoImage {
+    transform: scale(1.1);
+}
+
+.loading {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted-foreground);
+}
